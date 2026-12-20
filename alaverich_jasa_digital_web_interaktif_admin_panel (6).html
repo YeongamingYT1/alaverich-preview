@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alaverich Jasa Digital — Level Up Bisnismu!</title>
+    <!-- Favicon Logo Alaverich -->
+    <link rel="icon" type="image/png" href="Logo transparan.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Game Playful Headings) & Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        game: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FFFBF0',
+                        cream: '#FFF3D6',
+                        ink: '#2D241E',
+                        bronze: '#CD7F32',
+                        bronzeDark: '#9A5B1F',
+                        gold: '#D4AF37',
+                        goldBright: '#F5C542',
+                        tealPop: '#20B2AA',
+                        coralPop: '#FF6B6B',
+                        skyPop: '#4DA8DA',
+                        mintPop: '#38D39F',
+                        purplePop: '#8B5CF6'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================
+           CUSTOM GAME UI & ANIMATION STYLES
+           ========================================= */
+        body {
+            background-color: #FFFBF0;
+            color: #2D241E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#E8D9B5 1.2px, transparent 1.2px);
+            background-size: 26px 26px;
+        }
+
+        h1, h2, h3, h4, .font-game {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tactile 3D Arcade / RPG Buttons */
+        .btn-game {
+            border: 3px solid #2D241E;
+            box-shadow: 0 5px 0 #2D241E;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-game:hover {
+            filter: brightness(1.05);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #2D241E;
+        }
+        .btn-game:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #2D241E;
+        }
+
+        .btn-game-sm {
+            border: 2.5px solid #2D241E;
+            box-shadow: 0 3px 0 #2D241E;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-game-sm:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #2D241E;
+        }
+        .btn-game-sm:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #2D241E;
+        }
+
+        /* Tactile Game Card */
+        .card-game {
+            background: #FFFFFF;
+            border: 3px solid #2D241E;
+            box-shadow: 6px 6px 0 #2D241E;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+            transform-style: preserve-3d;
+        }
+        .card-game:hover {
+            box-shadow: 9px 9px 0 #2D241E;
+        }
+
+        /* Bronze/Gold Metallic Gradient */
+        .bg-bronze-gold {
+            background: linear-gradient(135deg, #F5C542 0%, #D4AF37 45%, #CD7F32 100%);
+        }
+        .text-bronze-gold {
+            background: linear-gradient(135deg, #B87333 0%, #D4AF37 50%, #9A5B1F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating & Pulse Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatDelayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(-3deg); }
+        }
+        .animate-float-delayed {
+            animation: floatDelayed 5s ease-in-out infinite 1s;
+        }
+
+        @keyframes pagePop {
+            0% { opacity: 0; transform: translateY(16px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .page-enter {
+            animation: pagePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Achievement Toast Slide */
+        @keyframes toastSlideIn {
+            0% { transform: translateX(120%) scale(0.9); opacity: 0; }
+            70% { transform: translateX(-8px) scale(1.02); opacity: 1; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        .toast-enter {
+            animation: toastSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Skill Bar Stripe Animation */
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+        .xp-striped {
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.25) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0.25) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 40px 40px;
+            animation: moveStripes 1.8s linear infinite;
+        }
+
+        /* Hero Particles Canvas */
+        #hero-particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF3D6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CD7F32;
+            border: 2px solid #2D241E;
+            border-radius: 999px;
+        }
+
+        /* Active Nav Tab */
+        .nav-active {
+            background-color: #F5C542 !important;
+            color: #2D241E !important;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #2D241E !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =========================================
+         GAME HUD NAVBAR
+         ========================================= -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-4 border-ink shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- Brand Emblem Logo (PNG Asli + Fallback SVG Perisai) -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl bg-ink border-2 border-gold shadow-[0_3px_0_#2D241E] flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <img src="Logo transparan.png" alt="Logo Alaverich" class="w-full h-full object-contain p-1" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <svg viewBox="0 0 100 100" class="hidden w-full h-full p-1 drop-shadow-[0_2px_0_#2D241E]">
+                            <defs>
+                                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFE07D"/>
+                                    <stop offset="45%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#9A5B1F"/>
+                                </linearGradient>
+                                <linearGradient id="crestBronze" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#8C4A19"/>
+                                    <stop offset="50%" stop-color="#CD7F32"/>
+                                    <stop offset="100%" stop-color="#F5C542"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Shield Base -->
+                            <path d="M50 6 L88 22 V52 C88 74 70 89 50 95 C30 89 12 74 12 52 V22 L50 6 Z" fill="url(#crestBronze)" stroke="#2D241E" stroke-width="5" stroke-linejoin="round"/>
+                            <!-- Inner Shield -->
+                            <path d="M50 14 L80 27 V51 C80 68 65 81 50 86 C35 81 20 68 20 51 V27 L50 14 Z" fill="#2D241E"/>
+                            <!-- Stylized 'A' Crown Emblem -->
+                            <path d="M50 24 L68 70 H58 L54 59 H46 L42 70 H32 L50 24 Z M50 39 L47.5 51 H52.5 L50 39 Z" fill="url(#crestGold)"/>
+                            <!-- Top Sparkle -->
+                            <polygon points="50,15 53,21 59,21 54,25 56,31 50,27 44,31 46,25 41,21 47,21" fill="#FFE07D" transform="scale(0.55) translate(41, 2)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-game text-xl sm:text-2xl font-bold leading-none tracking-tight text-ink">
+                            ALAVERICH
+                        </div>
+                        <div class="text-xs font-extrabold uppercase tracking-widest text-bronzeDark">
+                            Jasa Digital
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-2">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn btn-game-sm bg-white px-4 py-2 rounded-xl font-game font-semibold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-house text-coralPop"></i> Beranda
+                    </button>
+                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-btn btn-game-sm bg-white px-4 py-2 rounded-xl font-game font-semibold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-tealPop"></i> Portofolio
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-btn btn-game-sm bg-white px-4 py-2 rounded-xl font-game font-semibold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-skyPop"></i> Tentang Kami
+                    </button>
+                    <button onclick="navigateTo('register')" data-nav="register" class="nav-btn btn-game-sm bg-tealPop text-white px-4 py-2 rounded-xl font-game font-semibold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i> Daftar Klien
+                    </button>
+                </nav>
+
+                <!-- Right HUD: XP Bar, Sound Toggle, Admin Panel, Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Interactive XP / Level HUD -->
+                    <div class="hidden sm:flex items-center gap-2 bg-cream border-2 border-ink rounded-xl px-3 py-1.5 shadow-[0_3px_0_#2D241E]" title="Jelajahi website untuk menaikkan Level & XP!">
+                        <div class="w-8 h-8 rounded-lg bg-bronze-gold border-2 border-ink flex items-center justify-center font-game font-bold text-xs text-ink" id="hud-level">
+                            Lv.1
+                        </div>
+                        <div class="w-24">
+                            <div class="flex justify-between text-[10px] font-extrabold uppercase text-ink leading-tight">
+                                <span id="hud-rank">Novice</span>
+                                <span id="hud-xp-text">0/100 XP</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white border-2 border-ink rounded-full overflow-hidden mt-0.5">
+                                <div id="hud-xp-bar" class="h-full bg-goldBright xp-striped transition-all duration-500" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sound FX Toggle -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-game-sm bg-cream w-10 h-10 rounded-xl flex items-center justify-center text-ink" title="Suara Efek Game">
+                        <i id="sound-icon" class="fa-solid fa-volume-high text-bronzeDark"></i>
+                    </button>
+
+                    <!-- Admin Panel Button -->
+                    <button onclick="openAdminModal()" class="btn-game-sm bg-ink text-goldBright px-3 sm:px-4 py-2 rounded-xl font-game font-semibold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-crown"></i>
+                        <span class="hidden sm:inline">Admin Panel</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden btn-game-sm bg-goldBright w-10 h-10 rounded-xl flex items-center justify-center text-ink">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t-2 border-ink/20 grid grid-cols-2 gap-2">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn btn-game-sm bg-white px-3 py-2.5 rounded-xl font-game font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-house text-coralPop"></i> Beranda
+                </button>
+                <button onclick="navigateTo('portfolio'); toggleMobileMenu()" data-nav="portfolio" class="nav-btn btn-game-sm bg-white px-3 py-2.5 rounded-xl font-game font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-layer-group text-tealPop"></i> Portofolio
+                </button>
+                <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="nav-btn btn-game-sm bg-white px-3 py-2.5 rounded-xl font-game font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-skyPop"></i> Tentang Kami
+                </button>
+                <button onclick="navigateTo('register'); toggleMobileMenu()" data-nav="register" class="nav-btn btn-game-sm bg-tealPop text-white px-3 py-2.5 rounded-xl font-game font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-scroll"></i> Daftar Klien
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================
+         MAIN SPA CONTENT CONTAINER
+         ========================================= -->
+    <main class="flex-grow">
+
+        <!-- =========================================
+             PAGE 1: BERANDA (HOME)
+             ========================================= -->
+        <section id="page-home" class="page-section">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden border-b-4 border-ink bg-gradient-to-b from-cream via-ivory to-ivory">
+                <canvas id="hero-particles"></canvas>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <!-- Hero Copy -->
+                        <div class="lg:col-span-7 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 bg-white border-2 border-ink rounded-full px-4 py-1.5 shadow-[0_3px_0_#2D241E] mb-6">
+                                <span class="w-2.5 h-2.5 rounded-full bg-mintPop animate-ping"></span>
+                                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-bronzeDark">Agensi Digital Interaktif #1</span>
+                            </div>
+
+                            <h1 class="font-game text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-ink mb-5">
+                                Level Up Bisnismu Bersama <span class="text-bronze-gold">Alaverich!</span>
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-ink/80 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                                Ubah ide digitalmu jadi mahakarya berkelas! Dari pembuatan website modern, redesign tajam, desain social media yang memikat, hingga video editing sinematik—semua siap membantumu menang di pasar digital.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                                <button onclick="navigateTo('register')" class="btn-game w-full sm:w-auto bg-bronze-gold text-ink px-7 py-4 rounded-2xl font-game font-bold text-lg flex items-center justify-center gap-3">
+                                    <i class="fa-solid fa-rocket"></i> Mulai Quest (Daftar Klien)
+                                </button>
+                                <button onclick="navigateTo('portfolio')" class="btn-game w-full sm:w-auto bg-white text-ink px-7 py-4 rounded-2xl font-game font-bold text-lg flex items-center justify-center gap-3">
+                                    <i class="fa-solid fa-gamepad text-tealPop"></i> Lihat Portofolio
+                                </button>
+                            </div>
+
+                            <!-- Quick Stats Badges -->
+                            <div class="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm font-bold">
+                                <div class="bg-white border-2 border-ink rounded-xl px-4 py-2 shadow-[0_3px_0_#2D241E] flex items-center gap-2">
+                                    <i class="fa-solid fa-star text-goldBright"></i> 4.9/5 Rating Klien
+                                </div>
+                                <div class="bg-white border-2 border-ink rounded-xl px-4 py-2 shadow-[0_3px_0_#2D241E] flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-coralPop"></i> Pengerjaan Cepat & Rapi
+                                </div>
+                                <div class="bg-white border-2 border-ink rounded-xl px-4 py-2 shadow-[0_3px_0_#2D241E] flex items-center gap-2">
+                                    <i class="fa-solid fa-trophy text-tealPop"></i> 120+ Quest Selesai
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Hero Game Mascot / Crest Showcase -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-md">
+                                <!-- Main Floating Card -->
+                                <div class="card-game rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white to-cream animate-float relative z-10">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="bg-ink text-goldBright font-game text-xs px-3 py-1 rounded-full uppercase tracking-wider">GUILD MASTER</span>
+                                        <span class="font-game text-sm font-bold text-bronzeDark">HP 100/100</span>
+                                    </div>
+                                    <!-- Medali Logo & Nama Asli + Fallback SVG Hero Emblem -->
+                                    <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto my-4 rounded-3xl bg-ink border-4 border-gold shadow-[0_6px_0_#2D241E] flex items-center justify-center overflow-hidden">
+                                        <img src="Logo dan Nama transparan.png" alt="Alaverich Jasa Digital" class="w-full h-full object-contain p-3" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                        <svg viewBox="0 0 120 120" class="hidden w-full h-full p-2 drop-shadow-[0_6px_0_#2D241E]">
+                                            <defs>
+                                                <linearGradient id="heroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#FFF0A8"/>
+                                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                                    <stop offset="100%" stop-color="#9A5B1F"/>
+                                                </linearGradient>
+                                                <linearGradient id="heroBronze" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#7D3E12"/>
+                                                    <stop offset="50%" stop-color="#CD7F32"/>
+                                                    <stop offset="100%" stop-color="#F5C542"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <circle cx="60" cy="60" r="54" fill="#FFF3D6" stroke="#2D241E" stroke-width="5"/>
+                                            <path d="M60 12 L100 28 V62 C100 86 81 102 60 109 C39 102 20 86 20 62 V28 L60 12 Z" fill="url(#heroBronze)" stroke="#2D241E" stroke-width="5" stroke-linejoin="round"/>
+                                            <path d="M60 22 L90 34 V60 C90 79 75 93 60 99 C45 93 30 79 30 60 V34 L60 22 Z" fill="#2D241E"/>
+                                            <path d="M60 32 L80 82 H69 L64.5 70 H55.5 L51 82 H40 L60 32 Z M60 49 L57 62 H63 L60 49 Z" fill="url(#heroGold)"/>
+                                        </svg>
+                                    </div>
+                                    <div class="text-center">
+                                        <h3 class="font-game text-2xl font-bold text-ink">Alaverich Digital</h3>
+                                        <p class="text-xs font-bold text-ink/70 mt-1">Web • Redesign • Social Media • Video</p>
+                                    </div>
+                                    <div class="mt-5 grid grid-cols-2 gap-2">
+                                        <div class="bg-tealPop/15 border-2 border-ink rounded-xl p-2 text-center">
+                                            <div class="text-[10px] font-extrabold uppercase text-ink/70">Kreativitas</div>
+                                            <div class="font-game font-bold text-tealPop text-lg">MAX 99</div>
+                                        </div>
+                                        <div class="bg-coralPop/15 border-2 border-ink rounded-xl p-2 text-center">
+                                            <div class="text-[10px] font-extrabold uppercase text-ink/70">Kualitas</div>
+                                            <div class="font-game font-bold text-coralPop text-lg">SSR+</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Floating Decorative Badges -->
+                                <div class="hidden sm:flex absolute -top-5 -right-5 z-20 bg-coralPop text-white border-3 border-ink rounded-2xl px-4 py-2 font-game font-bold shadow-[0_4px_0_#2D241E] animate-float-delayed items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> +500 XP
+                                </div>
+                                <div class="hidden sm:flex absolute -bottom-4 -left-5 z-20 bg-skyPop text-white border-3 border-ink rounded-2xl px-4 py-2 font-game font-bold shadow-[0_4px_0_#2D241E] animate-float items-center gap-2">
+                                    <i class="fa-solid fa-gem"></i> Ready to Quest!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section ("Pilih Quest / Layanan") -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block bg-tealPop text-white border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                        Pilih Quest / Layanan
+                    </span>
+                    <h2 class="font-game text-3xl sm:text-4xl font-bold text-ink">
+                        Layanan Digital Unggulan Kami
+                    </h2>
+                    <p class="text-ink/75 mt-2 font-medium">
+                        Pilih senjata digital terbaik untuk meningkatkan performa dan daya tarik brand kamu.
+                    </p>
+                </div>
+
+                <!-- Dynamic Services Grid (from Firestore) -->
+                <div id="home-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                    <div class="col-span-full text-center py-10 font-game text-lg text-ink/60">
+                        <i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat daftar quest layanan...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section ("Review Guild") -->
+            <div class="bg-cream border-t-4 border-b-4 border-ink py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div class="grid lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- Left: Review List -->
+                        <div class="lg:col-span-7">
+                            <div class="mb-8">
+                                <span class="inline-block bg-goldBright text-ink border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                                    Review Guild
+                                </span>
+                                <h2 class="font-game text-3xl sm:text-4xl font-bold text-ink">
+                                    Kata Mereka Tentang Alaverich
+                                </h2>
+                                <p class="text-ink/75 mt-2 font-medium">
+                                    Ulasan asli dari para klien yang sudah menyelesaikan quest bersama kami.
+                                </p>
+                            </div>
+
+                            <div id="reviews-list" class="space-y-4">
+                                <!-- Populated via JS -->
+                                <div class="card-game rounded-2xl p-6 text-center text-ink/60 font-game">
+                                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat ulasan klien...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Interactive Review Form -->
+                        <div class="lg:col-span-5">
+                            <div class="card-game rounded-3xl p-6 sm:p-8 bg-white sticky top-28">
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-coralPop text-white border-2 border-ink flex items-center justify-center text-xl shadow-[0_3px_0_#2D241E]">
+                                        <i class="fa-solid fa-pen-nib"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-game text-2xl font-bold text-ink leading-tight">Tulis Ulasanmu</h3>
+                                        <p class="text-xs font-bold text-bronzeDark">Dapatkan +50 XP saat memberi ulasan!</p>
+                                    </div>
+                                </div>
+
+                                <form id="review-form" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-ink mb-1">Nama Kamu</label>
+                                        <input type="text" id="rev-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-goldBright font-medium">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-bold text-ink mb-1">Pilih Layanan yang Diulas</label>
+                                        <select id="rev-service" required class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-goldBright font-semibold">
+                                            <option value="">-- Memuat Layanan --</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-bold text-ink mb-1">Rating Bintang</label>
+                                        <div class="flex items-center gap-2 bg-ivory border-2 border-ink rounded-xl px-4 py-2.5" id="star-rating-container">
+                                            <button type="button" onclick="setReviewRating(1)" class="star-btn text-2xl text-goldBright transition-transform hover:scale-125" data-val="1"><i class="fa-solid fa-star"></i></button>
+                                            <button type="button" onclick="setReviewRating(2)" class="star-btn text-2xl text-goldBright transition-transform hover:scale-125" data-val="2"><i class="fa-solid fa-star"></i></button>
+                                            <button type="button" onclick="setReviewRating(3)" class="star-btn text-2xl text-goldBright transition-transform hover:scale-125" data-val="3"><i class="fa-solid fa-star"></i></button>
+                                            <button type="button" onclick="setReviewRating(4)" class="star-btn text-2xl text-goldBright transition-transform hover:scale-125" data-val="4"><i class="fa-solid fa-star"></i></button>
+                                            <button type="button" onclick="setReviewRating(5)" class="star-btn text-2xl text-goldBright transition-transform hover:scale-125" data-val="5"><i class="fa-solid fa-star"></i></button>
+                                            <span id="rating-label" class="ml-auto font-game font-bold text-sm text-bronzeDark">5 / 5</span>
+                                        </div>
+                                        <input type="hidden" id="rev-rating" value="5">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-bold text-ink mb-1">Ulasan / Pengalaman</label>
+                                        <textarea id="rev-comment" rows="3" required placeholder="Ceritakan pengalamanmu bekerja sama dengan Alaverich..." class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-goldBright font-medium"></textarea>
+                                    </div>
+
+                                    <button type="submit" id="rev-submit-btn" class="btn-game w-full bg-bronze-gold text-ink py-3.5 rounded-xl font-game font-bold text-base flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-paper-plane"></i> Kirim Ulasan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 2: PORTOFOLIO
+             ========================================= -->
+        <section id="page-portfolio" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block bg-skyPop text-white border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                        Galeri Koleksi Karya
+                    </span>
+                    <h1 class="font-game text-3xl sm:text-5xl font-bold text-ink">
+                        Portofolio <span class="text-bronze-gold">Alaverich</span>
+                    </h1>
+                    <p class="text-ink/75 mt-3 font-medium">
+                        Klik kartu proyek untuk melihat detail lengkap. Semua karya dikurasi langsung oleh tim kreatif kami.
+                    </p>
+                </div>
+
+                <!-- Dynamic Category Filter Buttons -->
+                <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Portfolio Cards Grid -->
+                <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 3: TENTANG KAMI (ABOUT)
+             ========================================= -->
+        <section id="page-about" class="page-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <!-- Lore Intro -->
+                <div class="grid lg:grid-cols-12 gap-10 items-center mb-16">
+                    <div class="lg:col-span-6">
+                        <span class="inline-block bg-coralPop text-white border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                            Lore Alaverich Jasa Digital
+                        </span>
+                        <h1 class="font-game text-3xl sm:text-5xl font-bold text-ink leading-tight mb-5">
+                            Lebih Dari Sekadar Agensi, Kami Partner <span class="text-bronze-gold">Level Up</span> Kamu!
+                        </h1>
+                        <p class="text-ink/80 font-medium leading-relaxed mb-4">
+                            <strong>Alaverich Jasa Digital</strong> lahir dari semangat menggabungkan estetika desain kelas atas, teknologi web modern, dan strategi konten kreatif. Seperti sebuah *guild* petualang, setiap proyek klien adalah misi penting yang kami selesaikan dengan presisi dan dedikasi tinggi.
+                        </p>
+                        <p class="text-ink/80 font-medium leading-relaxed mb-6">
+                            Dengan identitas warna Bronze & Emas yang melambangkan kualitas abadi dan kemenangan, kami siap membantu UMKM, startup, hingga kreator konten tampil menonjol di dunia digital.
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="card-game rounded-2xl p-4 bg-cream">
+                                <div class="font-game font-bold text-lg text-bronzeDark mb-1"><i class="fa-solid fa-eye mr-2"></i>Visi Kami</div>
+                                <p class="text-sm text-ink/80 font-medium">Menjadi agensi digital paling kreatif, ramah, dan berdampak bagi pertumbuhan bisnis di Indonesia.</p>
+                            </div>
+                            <div class="card-game rounded-2xl p-4 bg-cream">
+                                <div class="font-game font-bold text-lg text-tealPop mb-1"><i class="fa-solid fa-bullseye mr-2"></i>Misi Kami</div>
+                                <p class="text-sm text-ink/80 font-medium">Menghadirkan solusi website, desain, dan video berkualitas tinggi dengan harga transparan & pengerjaan cepat.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Team XP / Skill Bars -->
+                    <div class="lg:col-span-6">
+                        <div class="card-game rounded-3xl p-6 sm:p-8 bg-white">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="font-game text-2xl font-bold text-ink">Statistik Guild Alaverich</h2>
+                                <span class="bg-bronze-gold text-ink border-2 border-ink rounded-xl px-3 py-1 font-game font-bold text-xs">RANK S+</span>
+                            </div>
+
+                            <div class="space-y-5">
+                                <!-- Skill 1 -->
+                                <div>
+                                    <div class="flex justify-between font-bold text-sm mb-1.5">
+                                        <span><i class="fa-solid fa-palette text-coralPop mr-2"></i>Desain Kreatif & UI/UX</span>
+                                        <span class="font-game text-coralPop">98%</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-ivory border-2 border-ink rounded-full overflow-hidden">
+                                        <div class="h-full bg-coralPop xp-striped rounded-full" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 2 -->
+                                <div>
+                                    <div class="flex justify-between font-bold text-sm mb-1.5">
+                                        <span><i class="fa-solid fa-bolt text-goldBright mr-2"></i>Kecepatan Eksekusi</span>
+                                        <span class="font-game text-bronzeDark">95%</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-ivory border-2 border-ink rounded-full overflow-hidden">
+                                        <div class="h-full bg-goldBright xp-striped rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 3 -->
+                                <div>
+                                    <div class="flex justify-between font-bold text-sm mb-1.5">
+                                        <span><i class="fa-solid fa-code text-tealPop mr-2"></i>Kualitas Kode & Performa</span>
+                                        <span class="font-game text-tealPop">97%</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-ivory border-2 border-ink rounded-full overflow-hidden">
+                                        <div class="h-full bg-tealPop xp-striped rounded-full" style="width: 97%"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill 4 -->
+                                <div>
+                                    <div class="flex justify-between font-bold text-sm mb-1.5">
+                                        <span><i class="fa-solid fa-film text-skyPop mr-2"></i>Strategi Konten & Video</span>
+                                        <span class="font-game text-skyPop">94%</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-ivory border-2 border-ink rounded-full overflow-hidden">
+                                        <div class="h-full bg-skyPop xp-striped rounded-full" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quest Progression Workflow -->
+                <div class="mt-12">
+                    <div class="text-center max-w-xl mx-auto mb-10">
+                        <span class="inline-block bg-bronze-gold text-ink border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                            Alur Kerja Kami
+                        </span>
+                        <h2 class="font-game text-3xl sm:text-4xl font-bold text-ink">Quest Progression</h2>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="card-game rounded-2xl p-6 bg-white relative">
+                            <div class="w-12 h-12 rounded-2xl bg-coralPop text-white border-2 border-ink flex items-center justify-center font-game font-bold text-xl shadow-[0_3px_0_#2D241E] mb-4">1</div>
+                            <h3 class="font-game text-xl font-bold text-ink mb-2">Briefing Misi</h3>
+                            <p class="text-sm text-ink/75 font-medium">Diskusi kebutuhan, target audiens, referensi gaya, dan estimasi waktu pengerjaan.</p>
+                        </div>
+                        <div class="card-game rounded-2xl p-6 bg-white relative">
+                            <div class="w-12 h-12 rounded-2xl bg-skyPop text-white border-2 border-ink flex items-center justify-center font-game font-bold text-xl shadow-[0_3px_0_#2D241E] mb-4">2</div>
+                            <h3 class="font-game text-xl font-bold text-ink mb-2">Desain & Produksi</h3>
+                            <p class="text-sm text-ink/75 font-medium">Tim Alaverich mulai meracik desain, coding, atau editing dengan update berkala.</p>
+                        </div>
+                        <div class="card-game rounded-2xl p-6 bg-white relative">
+                            <div class="w-12 h-12 rounded-2xl bg-tealPop text-white border-2 border-ink flex items-center justify-center font-game font-bold text-xl shadow-[0_3px_0_#2D241E] mb-4">3</div>
+                            <h3 class="font-game text-xl font-bold text-ink mb-2">Revisi & Polish</h3>
+                            <p class="text-sm text-ink/75 font-medium">Penyempurnaan detail agar hasil akhir 100% sesuai ekspektasi dan bebas bug.</p>
+                        </div>
+                        <div class="card-game rounded-2xl p-6 bg-cream relative">
+                            <div class="w-12 h-12 rounded-2xl bg-bronze-gold text-ink border-2 border-ink flex items-center justify-center font-game font-bold text-xl shadow-[0_3px_0_#2D241E] mb-4">4</div>
+                            <h3 class="font-game text-xl font-bold text-ink mb-2">Launch & Level Up!</h3>
+                            <p class="text-sm text-ink/75 font-medium">Serah terima file/website siap pakai. Bisnismu siap melesat ke level berikutnya!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 4: DAFTAR KLIEN (ORDER / KONSULTASI)
+             ========================================= -->
+        <section id="page-register" class="page-section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <div class="text-center mb-10">
+                    <span class="inline-block bg-tealPop text-white border-2 border-ink rounded-full px-4 py-1 font-game text-xs uppercase tracking-wider shadow-[0_3px_0_#2D241E] mb-3">
+                        Formulir Misi Baru
+                    </span>
+                    <h1 class="font-game text-3xl sm:text-5xl font-bold text-ink">
+                        Daftar Sebagai <span class="text-bronze-gold">Klien</span>
+                    </h1>
+                    <p class="text-ink/75 mt-3 font-medium">
+                        Isi detail proyekmu di bawah ini. Tim Alaverich akan segera menghubungimu via WhatsApp/Email!
+                    </p>
+                </div>
+
+                <!-- Registration Form Card -->
+                <div id="client-form-container" class="card-game rounded-3xl p-6 sm:p-10 bg-white">
+                    <form id="client-register-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-ink mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="cli-name" required placeholder="Nama lengkap kamu" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-ink mb-1.5">Email *</label>
+                                <input type="email" id="cli-email" required placeholder="email@bisnismu.com" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-medium">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-ink mb-1.5">No. WhatsApp *</label>
+                                <input type="tel" id="cli-wa" required placeholder="0812-3456-7890" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-ink mb-1.5">Nama Bisnis / Brand *</label>
+                                <input type="text" id="cli-brand" required placeholder="Contoh: Kopi Nusantara" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-medium">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-ink mb-1.5">Pilih Layanan Jasa *</label>
+                            <select id="cli-service" required class="w-full px-4 py-3.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-bold text-ink">
+                                <option value="">-- Memuat Pilihan Layanan --</option>
+                            </select>
+                            <p class="text-xs text-ink/60 mt-1 font-medium"><i class="fa-solid fa-circle-info mr-1"></i>Daftar layanan & harga tersinkronisasi otomatis dengan katalog terbaru kami.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-ink mb-1.5">Deskripsi Kebutuhan / Pesan *</label>
+                            <textarea id="cli-message" rows="4" required placeholder="Ceritakan singkat tentang proyek yang ingin dibuat, target deadline, atau referensi yang disukai..." class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealPop font-medium"></textarea>
+                        </div>
+
+                        <button type="submit" id="cli-submit-btn" class="btn-game w-full bg-bronze-gold text-ink py-4 rounded-2xl font-game font-bold text-lg flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Misi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success Celebration State -->
+                <div id="client-success-box" class="hidden card-game rounded-3xl p-8 sm:p-12 bg-cream text-center">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-mintPop border-4 border-ink flex items-center justify-center text-4xl text-white shadow-[0_6px_0_#2D241E] mb-6 animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="font-game text-3xl sm:text-4xl font-bold text-ink mb-3">Quest Diterima!</h2>
+                    <p class="text-ink/80 font-medium max-w-md mx-auto mb-6">
+                        Terima kasih telah mendaftar di <strong>Alaverich Jasa Digital</strong>! Pesanmu sudah masuk ke sistem kami dan tim akan segera menghubungimu.
+                    </p>
+                    <div class="inline-block bg-goldBright border-2 border-ink rounded-xl px-4 py-2 font-game font-bold text-sm mb-6">
+                        +100 XP Bonus Klien Baru!
+                    </div>
+                    <div>
+                        <button onclick="resetClientForm()" class="btn-game bg-white text-ink px-6 py-3 rounded-xl font-game font-bold">
+                            Kirim Pesan Lainnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+    <footer class="bg-ink text-ivory border-t-4 border-gold mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <!-- Footer Logo Container (PNG Asli + Fallback Teks 'A') -->
+                    <div class="w-11 h-11 rounded-xl bg-ink border-2 border-gold flex items-center justify-center overflow-hidden font-game font-bold text-goldBright text-xl flex-shrink-0">
+                        <img src="Logo transparan.png" alt="Alaverich" class="w-full h-full object-contain p-1" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden">A</span>
+                    </div>
+                    <div>
+                        <div class="font-game text-xl font-bold text-goldBright">Alaverich Jasa Digital</div>
+                        <div class="text-xs text-ivory/70">Level Up Bisnismu dengan Solusi Digital Kreatif</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+                    <button onclick="navigateTo('home')" class="hover:text-goldBright transition">Beranda</button>
+                    <button onclick="navigateTo('portfolio')" class="hover:text-goldBright transition">Portofolio</button>
+                    <button onclick="navigateTo('about')" class="hover:text-goldBright transition">Tentang Kami</button>
+                    <button onclick="navigateTo('register')" class="hover:text-goldBright transition">Daftar Klien</button>
+                    <button onclick="openAdminModal()" class="text-goldBright hover:underline"><i class="fa-solid fa-crown mr-1"></i>Admin Panel</button>
+                </div>
+            </div>
+            <div class="border-t border-ivory/15 mt-6 pt-6 text-center text-xs text-ivory/60">
+                &copy; 2026 Alaverich Jasa Digital. Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         PORTFOLIO DETAIL MODAL
+         ========================================= -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/70 backdrop-blur-sm p-4">
+        <div class="card-game rounded-3xl bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+            <button onclick="closePortfolioModal()" class="btn-game-sm absolute top-4 right-4 z-10 bg-coralPop text-white w-10 h-10 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="portfolio-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ADMIN PANEL MODAL (LOGIN + 4 TABS CRUD)
+         ========================================= -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-2 sm:p-4">
+        <div class="card-game rounded-3xl bg-ivory w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Admin Header -->
+            <div class="bg-ink text-ivory px-5 py-4 flex items-center justify-between border-b-4 border-gold">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-bronze-gold text-ink flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-game text-lg sm:text-xl font-bold text-goldBright leading-tight">Admin Panel Alaverich</h2>
+                        <p class="text-[11px] text-ivory/70">Kelola Layanan, Portofolio, Pesan Klien & Ulasan Real-time</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden btn-game-sm bg-coralPop text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i>Keluar
+                    </button>
+                    <button onclick="closeAdminModal()" class="btn-game-sm bg-white text-ink w-9 h-9 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Login Gate -->
+            <div id="admin-login-view" class="p-8 sm:p-12 flex flex-col items-center justify-center text-center flex-grow">
+                <div class="w-16 h-16 rounded-2xl bg-bronze-gold border-3 border-ink flex items-center justify-center text-3xl text-ink shadow-[0_4px_0_#2D241E] mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="font-game text-2xl font-bold text-ink mb-2">Akses Guild Master</h3>
+                <p class="text-sm text-ink/75 max-w-md mb-5">
+                    Masukkan PIN Admin untuk mengelola data website secara langsung tanpa coding.
+                </p>
+                <div class="bg-cream border-2 border-ink rounded-xl px-4 py-2 text-xs font-bold text-bronzeDark mb-5">
+                    <i class="fa-solid fa-key mr-1"></i> Info Demo PIN: <span class="text-ink select-all font-mono text-sm">alaverich2026</span>
+                </div>
+                <form id="admin-login-form" class="w-full max-w-xs space-y-3">
+                    <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin..." required class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-goldBright">
+                    <p id="admin-login-error" class="hidden text-xs font-bold text-coralPop">PIN salah! Gunakan: alaverich2026</p>
+                    <button type="submit" class="btn-game w-full bg-bronze-gold text-ink py-3 rounded-xl font-game font-bold">
+                        Masuk Admin Panel
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard Content (Shown after login) -->
+            <div id="admin-dashboard-view" class="hidden flex-col flex-grow overflow-hidden">
+                <!-- 4 Management Tabs -->
+                <div class="bg-cream border-b-3 border-ink px-4 py-3 flex flex-wrap gap-2">
+                    <button onclick="switchAdminTab('services')" data-admin-tab="services" class="admin-tab-btn btn-game-sm bg-goldBright text-ink px-4 py-2 rounded-xl font-game font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-tags mr-1.5"></i>Layanan & Harga
+                    </button>
+                    <button onclick="switchAdminTab('portfolios')" data-admin-tab="portfolios" class="admin-tab-btn btn-game-sm bg-white text-ink px-4 py-2 rounded-xl font-game font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-images mr-1.5"></i>Portofolio
+                    </button>
+                    <button onclick="switchAdminTab('messages')" data-admin-tab="messages" class="admin-tab-btn btn-game-sm bg-white text-ink px-4 py-2 rounded-xl font-game font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-envelope-open-text mr-1.5"></i>Pesan Klien <span id="badge-msg-count" class="ml-1 bg-coralPop text-white px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+                    </button>
+                    <button onclick="switchAdminTab('reviews')" data-admin-tab="reviews" class="admin-tab-btn btn-game-sm bg-white text-ink px-4 py-2 rounded-xl font-game font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-star mr-1.5"></i>Kelola Ulasan
+                    </button>
+                </div>
+
+                <!-- Scrollable Tab Body -->
+                <div class="p-4 sm:p-6 overflow-y-auto flex-grow">
+                    
+                    <!-- TAB 1: KELOLA LAYANAN & HARGA -->
+                    <div id="admin-tab-services" class="admin-tab-panel space-y-6">
+                        <div class="bg-white border-2 border-ink rounded-2xl p-5">
+                            <h3 class="font-game text-lg font-bold text-ink mb-4" id="svc-form-title">Tambah Layanan Baru</h3>
+                            <form id="admin-service-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <input type="hidden" id="svc-id">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Nama Layanan *</label>
+                                    <input type="text" id="svc-name" required placeholder="Contoh: Jasa Website" class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Harga / Mulai Dari *</label>
+                                    <input type="text" id="svc-price" required placeholder="Contoh: Rp 2.500.000" class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-xs font-bold mb-1">Ikon / Emoji</label>
+                                        <input type="text" id="svc-icon" value="🚀" class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm text-center">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold mb-1">Warna Badge</label>
+                                        <select id="svc-color" class="w-full px-2 py-2 rounded-xl border-2 border-ink text-sm font-bold">
+                                            <option value="tealPop">Teal</option>
+                                            <option value="coralPop">Coral</option>
+                                            <option value="skyPop">Sky Blue</option>
+                                            <option value="goldBright">Gold</option>
+                                            <option value="purplePop">Purple</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2 lg:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">Deskripsi Singkat *</label>
+                                    <input type="text" id="svc-desc" required placeholder="Penjelasan singkat keunggulan layanan ini..." class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div class="flex items-end gap-2">
+                                    <button type="submit" class="btn-game-sm flex-grow bg-tealPop text-white py-2 px-4 rounded-xl font-game font-bold text-sm">
+                                        <i class="fa-solid fa-save mr-1"></i> Simpan
+                                    </button>
+                                    <button type="button" onclick="resetServiceForm()" class="btn-game-sm bg-cream text-ink py-2 px-3 rounded-xl font-bold text-xs">
+                                        Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="admin-services-list" class="grid sm:grid-cols-2 gap-4">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: KELOLA PORTOFOLIO -->
+                    <div id="admin-tab-portfolios" class="admin-tab-panel hidden space-y-6">
+                        <div class="bg-white border-2 border-ink rounded-2xl p-5">
+                            <h3 class="font-game text-lg font-bold text-ink mb-4" id="port-form-title">Tambah Portofolio Baru</h3>
+                            <form id="admin-portfolio-form" class="grid sm:grid-cols-2 gap-4">
+                                <input type="hidden" id="port-id">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Judul Proyek *</label>
+                                    <input type="text" id="port-title" required placeholder="Contoh: Website Kopi Nusantara" class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Kategori Layanan *</label>
+                                    <select id="port-service" required class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-bold">
+                                        <!-- Synced with services -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Nama Klien *</label>
+                                    <input type="text" id="port-client" required placeholder="Contoh: PT Kopi Nusantara" class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Link Demo / Karya (Opsional)</label>
+                                    <input type="url" id="port-link" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">URL Gambar Thumbnail</label>
+                                    <div class="flex gap-2">
+                                        <input type="url" id="port-image" placeholder="https://... (kosongkan untuk placeholder otomatis)" class="flex-grow px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium">
+                                        <button type="button" onclick="generatePortPlaceholder()" class="btn-game-sm bg-goldBright text-ink px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto Gambar
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">Deskripsi Proyek *</label>
+                                    <textarea id="port-desc" rows="2" required placeholder="Jelaskan hasil dan konsep proyek ini..." class="w-full px-3 py-2 rounded-xl border-2 border-ink text-sm font-medium"></textarea>
+                                </div>
+                                <div class="sm:col-span-2 flex gap-2">
+                                    <button type="submit" class="btn-game-sm bg-tealPop text-white py-2.5 px-6 rounded-xl font-game font-bold text-sm">
+                                        <i class="fa-solid fa-save mr-1"></i> Simpan Portofolio
+                                    </button>
+                                    <button type="button" onclick="resetPortfolioForm()" class="btn-game-sm bg-cream text-ink py-2.5 px-4 rounded-xl font-bold text-xs">
+                                        Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="admin-portfolios-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: PESAN & PENDAFTARAN KLIEN -->
+                    <div id="admin-tab-messages" class="admin-tab-panel hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-game text-lg font-bold text-ink">Daftar Klien Masuk</h3>
+                            <span class="text-xs font-bold text-ink/60">Urut dari terbaru</span>
+                        </div>
+                        <div id="admin-messages-list" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: KELOLA ULASAN -->
+                    <div id="admin-tab-reviews" class="admin-tab-panel hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-game text-lg font-bold text-ink">Moderasi Ulasan Klien</h3>
+                            <span class="text-xs font-bold text-ink/60">Tampilkan atau sembunyikan ulasan di Beranda</span>
+                        </div>
+                        <div id="admin-reviews-list" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         CUSTOM CONFIRMATION MODAL (No browser confirm())
+         ========================================= -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/70 backdrop-blur-sm p-4">
+        <div class="card-game rounded-2xl bg-white max-w-sm w-full p-6 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-coralPop text-white border-2 border-ink flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="font-game text-xl font-bold text-ink mb-2" id="confirm-title">Konfirmasi</h3>
+            <p class="text-sm text-ink/75 font-medium mb-5" id="confirm-text">Apakah kamu yakin ingin menghapus data ini?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="btn-game-sm bg-cream text-ink px-5 py-2 rounded-xl font-bold text-sm">Batal</button>
+                <button id="confirm-yes-btn" class="btn-game-sm bg-coralPop text-white px-5 py-2 rounded-xl font-bold text-sm">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ACHIEVEMENT TOAST CONTAINER
+         ========================================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-3 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+    <!-- =========================================
+         FIREBASE & APPLICATION LOGIC
+         ========================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================
+        // 1. GLOBAL STATE & CONFIGURATION
+        // =========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'alaverich-jasa-digital';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isFirebaseReady = false;
+
+        // App Data Cache (Synced Real-time)
+        let servicesData = [];
+        let portfoliosData = [];
+        let reviewsData = [];
+        let messagesData = [];
+
+        // UI State
+        let currentPage = 'home';
+        let activePortfolioFilter = 'Semua';
+        let isAdminLoggedIn = false;
+        let soundEnabled = true;
+
+        // Gamification State (In-memory)
+        let userXP = 15;
+        let userLevel = 1;
+        const unlockedAchievements = new Set();
+
+        // Default Seed Data
+        const DEFAULT_SERVICES = [
+            { name: 'Jasa Website', price: 'Mulai Rp 2.500.000', desc: 'Pembuatan website company profile, toko online, atau landing page responsif & cepat.', icon: '💻', color: 'tealPop', createdAt: 1 },
+            { name: 'Redesign Website', price: 'Mulai Rp 1.800.000', desc: 'Sulap tampilan website lama jadi modern, estetik, mobile-friendly, dan konversi tinggi.', icon: '✨', color: 'coralPop', createdAt: 2 },
+            { name: 'Social Media Design', price: 'Mulai Rp 1.200.000', desc: 'Desain feed Instagram, story, dan konten visual estetik yang bikin brand makin dikenal.', icon: '🎨', color: 'skyPop', createdAt: 3 },
+            { name: 'Video Editor', price: 'Mulai Rp 950.000', desc: 'Editing video Reels, TikTok, YouTube, hingga iklan komersial dengan motion graphics tajam.', icon: '🎬', color: 'goldBright', createdAt: 4 }
+        ];
+
+        const DEFAULT_PORTFOLIOS = [
+            {
+                title: 'Website E-Commerce Kopi Nusantara',
+                serviceName: 'Jasa Website',
+                client: 'Kopi Nusantara Roastery',
+                image: 'https://placehold.co/600x400/20B2AA/FFFFFF?text=Website+Kopi+Nusantara',
+                desc: 'Toko online modern dengan katalog interaktif, keranjang cepat, dan tampilan hangat khas brand kopi lokal.',
+                link: 'https://example.com',
+                createdAt: 10
+            },
+            {
+                title: 'Redesign Portal Klinik Sehat',
+                serviceName: 'Redesign Website',
+                client: 'Klinik Medika Prima',
+                image: 'https://placehold.co/600x400/FF6B6B/FFFFFF?text=Redesign+Klinik+Sehat',
+                desc: 'Perombakan total UI/UX portal booking dokter sehingga lebih mudah digunakan pasien di perangkat mobile.',
+                link: 'https://example.com',
+                createdAt: 20
+            },
+            {
+                title: 'Kampanye Feed Skincare Glow',
+                serviceName: 'Social Media Design',
+                client: 'Aura Glow Beauty',
+                image: 'https://placehold.co/600x400/4DA8DA/FFFFFF?text=Social+Media+Aura+Glow',
+                desc: 'Paket 30 desain feed & carousel edukasi skincare dengan palet pastel cerah yang menaikkan engagement 240%.',
+                link: 'https://example.com',
+                createdAt: 30
+            },
+            {
+                title: 'Video Promosi Reels Kuliner',
+                serviceName: 'Video Editor',
+                client: 'Bakmi Sultan Jakarta',
+                image: 'https://placehold.co/600x400/D4AF37/2D241E?text=Video+Reels+Bakmi+Sultan',
+                desc: 'Video pendek berdurasi 45 detik dengan transisi cepat, sound design menggugah selera, dan teks dinamis.',
+                link: 'https://example.com',
+                createdAt: 40
+            }
+        ];
+
+        const DEFAULT_REVIEWS = [
+            {
+                name: 'Raka Pratama',
+                serviceName: 'Jasa Website',
+                rating: 5,
+                comment: 'Website bisnis saya jadi super keren dan cepat diakses! Tim Alaverich komunikatif banget dari awal sampai launch.',
+                approved: true,
+                createdAt: Date.now() - 86400000 * 3
+            },
+            {
+                name: 'Dina Maharani',
+                serviceName: 'Social Media Design',
+                rating: 5,
+                comment: 'Feed Instagram toko kami langsung rapi dan estetik. Banyak customer baru yang DM setelah pakai desain dari Alaverich!',
+                approved: true,
+                createdAt: Date.now() - 86400000
+            }
+        ];
+
+        // =========================================
+        // 2. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL URLS)
+        // =========================================
+        let audioCtx = null;
+        function playSFX(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'achievement') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now); // D5
+                    osc.frequency.setValueAtTime(880, now + 0.09); // A5
+                    osc.frequency.setValueAtTime(1174.66, now + 0.18); // D6
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.08);
+                    osc.frequency.setValueAtTime(659.25, now + 0.16);
+                    osc.frequency.setValueAtTime(880, now + 0.24);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) { /* Ignore audio errors */ }
+        }
+
+        window.toggleSound = () => {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high text-bronzeDark' : 'fa-solid fa-volume-xmark text-ink/40';
+            if (soundEnabled) playSFX('click');
+        };
+
+        // =========================================
+        // 3. GAMIFICATION: XP, LEVEL & ACHIEVEMENTS
+        // =========================================
+        function addXP(amount, achievementId = null, achievementTitle = null) {
+            userXP += amount;
+            while (userXP >= 100) {
+                userXP -= 100;
+                userLevel++;
+                showToast('LEVEL UP!', `Selamat! Kamu mencapai Level ${userLevel}!`, 'fa-crown', 'bg-goldBright');
+                playSFX('success');
+            }
+            updateHUD();
+
+            if (achievementId && !unlockedAchievements.has(achievementId)) {
+                unlockedAchievements.add(achievementId);
+                showToast('Achievement Unlocked!', `${achievementTitle} (+${amount} XP)`, 'fa-trophy', 'bg-tealPop text-white');
+                playSFX('achievement');
+            }
+        }
+
+        function updateHUD() {
+            const ranks = ['Novice', 'Explorer', 'Adventurer', 'Strategist', 'Guild Master', 'Legend'];
+            const rankName = ranks[Math.min(userLevel - 1, ranks.length - 1)];
+            document.getElementById('hud-level').textContent = `Lv.${userLevel}`;
+            document.getElementById('hud-rank').textContent = rankName;
+            document.getElementById('hud-xp-text').textContent = `${userXP}/100 XP`;
+            document.getElementById('hud-xp-bar').style.width = `${Math.max(8, userXP)}%`;
+        }
+
+        function showToast(title, subtitle, iconClass = 'fa-trophy', badgeBg = 'bg-goldBright') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter pointer-events-auto bg-white border-3 border-ink rounded-2xl p-3.5 shadow-[0_6px_0_#2D241E] flex items-center gap-3';
+            toast.innerHTML = `
+                <div class="w-11 h-11 rounded-xl ${badgeBg} border-2 border-ink flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fa-solid ${iconClass}"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-game font-bold text-xs uppercase tracking-wider text-bronzeDark">${title}</div>
+                    <div class="text-sm font-bold text-ink leading-snug">${subtitle}</div>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // =========================================
+        // 4. FIREBASE INITIALIZATION & REAL-TIME SYNC
+        // =========================================
+        function getColRef(colName) {
+            return collection(db, 'artifacts', appId, 'public', 'data', colName);
+        }
+
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                // Fallback in-memory mode if environment config is unavailable
+                servicesData = DEFAULT_SERVICES.map((s, i) => ({ id: 'local-s-' + i, ...s }));
+                portfoliosData = DEFAULT_PORTFOLIOS.map((p, i) => ({ id: 'local-p-' + i, ...p }));
+                reviewsData = DEFAULT_REVIEWS.map((r, i) => ({ id: 'local-r-' + i, ...r }));
+                renderAll();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore query
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    isFirebaseReady = true;
+                    await seedInitialDataIfNeeded();
+                    subscribeRealtimeData();
+                });
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                // Graceful fallback
+                servicesData = DEFAULT_SERVICES.map((s, i) => ({ id: 'local-s-' + i, ...s }));
+                portfoliosData = DEFAULT_PORTFOLIOS.map((p, i) => ({ id: 'local-p-' + i, ...p }));
+                reviewsData = DEFAULT_REVIEWS.map((r, i) => ({ id: 'local-r-' + i, ...r }));
+                renderAll();
+            }
+        }
+
+        async function seedInitialDataIfNeeded() {
+            if (!currentUser) return;
+            try {
+                const svcSnap = await getDocs(getColRef('services'));
+                if (svcSnap.empty) {
+                    for (const svc of DEFAULT_SERVICES) {
+                        await addDoc(getColRef('services'), svc);
+                    }
+                }
+                const portSnap = await getDocs(getColRef('portfolios'));
+                if (portSnap.empty) {
+                    for (const port of DEFAULT_PORTFOLIOS) {
+                        await addDoc(getColRef('portfolios'), port);
+                    }
+                }
+                const revSnap = await getDocs(getColRef('reviews'));
+                if (revSnap.empty) {
+                    for (const rev of DEFAULT_REVIEWS) {
+                        await addDoc(getColRef('reviews'), rev);
+                    }
+                }
+            } catch (err) {
+                console.error("Seed error:", err);
+            }
+        }
+
+        function subscribeRealtimeData() {
+            if (!currentUser) return;
+
+            // 1. Services Listener
+            onSnapshot(getColRef('services'), (snap) => {
+                servicesData = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                renderServicesHome();
+                syncServiceDropdowns();
+                renderPortfolioFilters();
+                renderAdminServices();
+            }, (err) => console.error("Services listener error:", err));
+
+            // 2. Portfolios Listener
+            onSnapshot(getColRef('portfolios'), (snap) => {
+                portfoliosData = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderPortfolioGrid();
+                renderAdminPortfolios();
+            }, (err) => console.error("Portfolios listener error:", err));
+
+            // 3. Reviews Listener
+            onSnapshot(getColRef('reviews'), (snap) => {
+                reviewsData = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderReviewsHome();
+                renderAdminReviews();
+            }, (err) => console.error("Reviews listener error:", err));
+
+            // 4. Client Messages Listener
+            onSnapshot(getColRef('client_messages'), (snap) => {
+                messagesData = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdminMessages();
+            }, (err) => console.error("Messages listener error:", err));
+        }
+
+        function renderAll() {
+            renderServicesHome();
+            syncServiceDropdowns();
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+            renderReviewsHome();
+            renderAdminServices();
+            renderAdminPortfolios();
+            renderAdminMessages();
+            renderAdminReviews();
+        }
+
+        // =========================================
+        // 5. NAVIGATION (4 SPA PAGES)
+        // =========================================
+        window.navigateTo = (page) => {
+            playSFX('click');
+            currentPage = page;
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('page-enter');
+            });
+            const target = document.getElementById(`page-${page}`);
+            if (target) {
+                target.classList.remove('hidden');
+                void target.offsetWidth; // trigger reflow
+                target.classList.add('page-enter');
+            }
+
+            // Update active nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === page) btn.classList.add('nav-active');
+                else btn.classList.remove('nav-active');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Gamification XP per page visit
+            if (page === 'portfolio') addXP(25, 'visit_portfolio', 'Penjelajah Portofolio');
+            if (page === 'about') addXP(25, 'visit_about', 'Mengenal Lore Alaverich');
+            if (page === 'register') addXP(20, 'visit_register', 'Siap Memulai Quest');
+        };
+
+        window.toggleMobileMenu = () => {
+            playSFX('click');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // =========================================
+        // 6. RENDER PUBLIC UI (SERVICES, PORTFOLIOS, REVIEWS)
+        // =========================================
+        const colorBgMap = {
+            tealPop: 'bg-tealPop text-white',
+            coralPop: 'bg-coralPop text-white',
+            skyPop: 'bg-skyPop text-white',
+            goldBright: 'bg-goldBright text-ink',
+            purplePop: 'bg-purplePop text-white'
+        };
+
+        function renderServicesHome() {
+            const grid = document.getElementById('home-services-grid');
+            if (!servicesData.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 font-game text-ink/60">Belum ada layanan tersedia.</div>`;
+                return;
+            }
+            grid.innerHTML = servicesData.map(svc => {
+                const badgeCls = colorBgMap[svc.color] || 'bg-tealPop text-white';
+                return `
+                <div class="card-game tilt-card rounded-3xl p-6 flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl ${badgeCls} border-2 border-ink flex items-center justify-center text-2xl shadow-[0_3px_0_#2D241E]">
+                                ${escapeHTML(svc.icon || '⭐')}
+                            </div>
+                            <span class="bg-cream border-2 border-ink rounded-full px-3 py-1 font-game text-xs font-bold text-bronzeDark">QUEST</span>
+                        </div>
+                        <h3 class="font-game text-2xl font-bold text-ink mb-2">${escapeHTML(svc.name)}</h3>
+                        <p class="text-sm text-ink/75 font-medium mb-4 leading-relaxed">${escapeHTML(svc.desc)}</p>
+                    </div>
+                    <div class="pt-4 border-t-2 border-dashed border-ink/20">
+                        <div class="text-xs font-bold uppercase text-ink/60">Estimasi Harga</div>
+                        <div class="font-game text-xl font-bold text-bronzeDark mb-4">${escapeHTML(svc.price)}</div>
+                        <button onclick="selectServiceAndRegister('${escapeAttr(svc.name)}')" class="btn-game-sm w-full bg-cream hover:bg-goldBright text-ink py-2.5 rounded-xl font-game font-bold text-sm flex items-center justify-center gap-2">
+                            Pilih Layanan <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            attachTiltEffect();
+        }
+
+        window.selectServiceAndRegister = (serviceName) => {
+            navigateTo('register');
+            setTimeout(() => {
+                const select = document.getElementById('cli-service');
+                if (select) {
+                    for (let opt of select.options) {
+                        if (opt.value.startsWith(serviceName)) {
+                            select.value = opt.value;
+                            break;
+                        }
+                    }
+                }
+            }, 100);
+        };
+
+        function syncServiceDropdowns() {
+            // 1. Review Form Dropdown
+            const revSelect = document.getElementById('rev-service');
+            // 2. Client Registration Dropdown
+            const cliSelect = document.getElementById('cli-service');
+            // 3. Admin Portfolio Category Dropdown
+            const portSelect = document.getElementById('port-service');
+
+            const optionsBasic = servicesData.map(s => `<option value="${escapeAttr(s.name)}">${escapeHTML(s.icon || '')} ${escapeHTML(s.name)}</option>`).join('');
+            const optionsWithPrice = servicesData.map(s => `<option value="${escapeAttr(s.name)} (${escapeAttr(s.price)})">${escapeHTML(s.icon || '')} ${escapeHTML(s.name)} — ${escapeHTML(s.price)}</option>`).join('');
+
+            if (revSelect) revSelect.innerHTML = `<option value="">-- Pilih Layanan --</option>` + optionsBasic;
+            if (cliSelect) cliSelect.innerHTML = `<option value="">-- Pilih Layanan Jasa --</option>` + optionsWithPrice;
+            if (portSelect) portSelect.innerHTML = optionsBasic || `<option value="Umum">Umum</option>`;
+        }
+
+        function renderPortfolioFilters() {
+            const container = document.getElementById('portfolio-filters');
+            const categories = ['Semua', ...servicesData.map(s => s.name)];
+            container.innerHTML = categories.map(cat => {
+                const isActive = activePortfolioFilter === cat;
+                return `
+                <button onclick="setPortfolioFilter('${escapeAttr(cat)}')" class="btn-game-sm px-4 py-2 rounded-xl font-game font-bold text-sm ${isActive ? 'bg-goldBright text-ink' : 'bg-white text-ink'}">
+                    ${escapeHTML(cat)}
+                </button>`;
+            }).join('');
+        }
+
+        window.setPortfolioFilter = (cat) => {
+            playSFX('click');
+            activePortfolioFilter = cat;
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+        };
+
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = activePortfolioFilter === 'Semua'
+                ? portfoliosData
+                : portfoliosData.filter(p => p.serviceName === activePortfolioFilter);
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full card-game rounded-3xl p-10 text-center font-game text-lg text-ink/60">Belum ada portofolio untuk kategori ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openPortfolioModal('${item.id}')" class="card-game tilt-card rounded-3xl overflow-hidden bg-white cursor-pointer flex flex-col group">
+                    <div class="relative h-52 bg-cream border-b-3 border-ink overflow-hidden">
+                        <img src="${escapeAttr(item.image || 'https://placehold.co/600x400/CD7F32/FFFFFF?text=Alaverich')}"
+                             onerror="this.src='https://placehold.co/600x400/CD7F32/FFFFFF?text=Alaverich+Project'"
+                             alt="${escapeAttr(item.title)}"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-3 left-3 bg-ink text-goldBright border-2 border-goldBright px-3 py-1 rounded-full font-game text-xs font-bold shadow">
+                            ${escapeHTML(item.serviceName)}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-bronzeDark mb-1">${escapeHTML(item.client)}</div>
+                            <h3 class="font-game text-xl font-bold text-ink mb-2 group-hover:text-tealPop transition">${escapeHTML(item.title)}</h3>
+                            <p class="text-sm text-ink/75 font-medium line-clamp-2">${escapeHTML(item.desc)}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t-2 border-dashed border-ink/15 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Lihat Detail Kartu</span>
+                            <i class="fa-solid fa-expand text-coralPop"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            attachTiltEffect();
+        }
+
+        window.openPortfolioModal = (id) => {
+            const item = portfoliosData.find(p => p.id === id);
+            if (!item) return;
+            playSFX('click');
+            addXP(15, 'inspect_portfolio', 'Pengamat Karya Sejati');
+
+            const content = document.getElementById('portfolio-modal-content');
+            content.innerHTML = `
+                <div class="h-64 sm:h-72 bg-cream border-b-3 border-ink overflow-hidden">
+                    <img src="${escapeAttr(item.image || 'https://placehold.co/800x500/CD7F32/FFFFFF?text=Alaverich')}"
+                         onerror="this.src='https://placehold.co/800x500/CD7F32/FFFFFF?text=Alaverich+Project'"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="bg-bronze-gold text-ink border-2 border-ink px-3 py-1 rounded-full font-game text-xs font-bold">${escapeHTML(item.serviceName)}</span>
+                        <span class="bg-cream border-2 border-ink px-3 py-1 rounded-full text-xs font-bold text-ink"><i class="fa-solid fa-building mr-1"></i>${escapeHTML(item.client)}</span>
+                    </div>
+                    <h3 class="font-game text-2xl sm:text-3xl font-bold text-ink mb-3">${escapeHTML(item.title)}</h3>
+                    <p class="text-ink/80 font-medium leading-relaxed mb-6">${escapeHTML(item.desc)}</p>
+                    <div class="flex flex-wrap gap-3">
+                        ${item.link ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer" class="btn-game bg-tealPop text-white px-5 py-3 rounded-xl font-game font-bold text-sm inline-flex items-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Demo / Karya</a>` : ''}
+                        <button onclick="closePortfolioModal(); selectServiceAndRegister('${escapeAttr(item.serviceName)}')" class="btn-game bg-goldBright text-ink px-5 py-3 rounded-xl font-game font-bold text-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> Pesan Layanan Serupa
+                        </button>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('portfolio-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closePortfolioModal = () => {
+            const modal = document.getElementById('portfolio-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function renderReviewsHome() {
+            const list = document.getElementById('reviews-list');
+            const approved = reviewsData.filter(r => r.approved !== false);
+            if (!approved.length) {
+                list.innerHTML = `<div class="card-game rounded-2xl p-6 text-center text-ink/60 font-game">Belum ada ulasan yang ditampilkan. Jadilah yang pertama!</div>`;
+                return;
+            }
+            list.innerHTML = approved.map(rev => {
+                const stars = Array.from({ length: 5 }, (_, i) =>
+                    `<i class="fa-solid fa-star ${i < (rev.rating || 5) ? 'text-goldBright' : 'text-ink/20'}"></i>`
+                ).join('');
+                return `
+                <div class="card-game rounded-2xl p-5 bg-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-bronze-gold border-2 border-ink flex items-center justify-center font-game font-bold text-ink">
+                                ${escapeHTML((rev.name || 'K').charAt(0).toUpperCase())}
+                            </div>
+                            <div>
+                                <div class="font-game font-bold text-ink leading-tight">${escapeHTML(rev.name)}</div>
+                                <div class="text-xs text-goldBright">${stars}</div>
+                            </div>
+                        </div>
+                        <span class="bg-cream border-2 border-ink rounded-full px-3 py-1 text-xs font-bold text-bronzeDark">
+                            ${escapeHTML(rev.serviceName)}
+                        </span>
+                    </div>
+                    <p class="text-sm text-ink/80 font-medium leading-relaxed mt-2">"${escapeHTML(rev.comment)}"</p>
+                </div>`;
+            }).join('');
+        }
+
+        // Interactive Star Rating
+        window.setReviewRating = (val) => {
+            playSFX('click');
+            document.getElementById('rev-rating').value = val;
+            document.getElementById('rating-label').textContent = `${val} / 5`;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const v = Number(btn.dataset.val);
+                btn.classList.toggle('text-goldBright', v <= val);
+                btn.classList.toggle('text-ink/20', v > val);
+            });
+        };
+
+        // Submit Review Form
+        document.getElementById('review-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('rev-submit-btn');
+            const payload = {
+                name: document.getElementById('rev-name').value.trim(),
+                serviceName: document.getElementById('rev-service').value,
+                rating: Number(document.getElementById('rev-rating').value) || 5,
+                comment: document.getElementById('rev-comment').value.trim(),
+                approved: true,
+                createdAt: Date.now()
+            };
+            if (!payload.name || !payload.serviceName || !payload.comment) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+            try {
+                if (isFirebaseReady && currentUser) {
+                    await addDoc(getColRef('reviews'), payload);
+                } else {
+                    reviewsData.unshift({ id: 'local-r-' + Date.now(), ...payload });
+                    renderReviewsHome();
+                    renderAdminReviews();
+                }
+                e.target.reset();
+                setReviewRating(5);
+                launchConfetti();
+                addXP(50, 'submit_review', 'Pengulas Guild Terhormat');
+                showToast('Ulasan Terkirim!', 'Terima kasih atas ulasan berhargamu!', 'fa-star', 'bg-goldBright');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal Mengirim', 'Terjadi kendala saat menyimpan ulasan.', 'fa-triangle-exclamation', 'bg-coralPop text-white');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Ulasan';
+            }
+        });
+
+        // Submit Client Registration Form
+        document.getElementById('client-register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('cli-submit-btn');
+            const payload = {
+                name: document.getElementById('cli-name').value.trim(),
+                email: document.getElementById('cli-email').value.trim(),
+                whatsapp: document.getElementById('cli-wa').value.trim(),
+                brand: document.getElementById('cli-brand').value.trim(),
+                serviceName: document.getElementById('cli-service').value,
+                message: document.getElementById('cli-message').value.trim(),
+                status: 'Baru',
+                createdAt: Date.now()
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Misi...';
+            try {
+                if (isFirebaseReady && currentUser) {
+                    await addDoc(getColRef('client_messages'), payload);
+                } else {
+                    messagesData.unshift({ id: 'local-m-' + Date.now(), ...payload });
+                    renderAdminMessages();
+                }
+                document.getElementById('client-form-container').classList.add('hidden');
+                document.getElementById('client-success-box').classList.remove('hidden');
+                launchConfetti();
+                playSFX('success');
+                addXP(100, 'register_client', 'Klien Resmi Alaverich');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal Mengirim', 'Coba lagi beberapa saat.', 'fa-triangle-exclamation', 'bg-coralPop text-white');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Misi';
+            }
+        });
+
+        window.resetClientForm = () => {
+            document.getElementById('client-register-form').reset();
+            document.getElementById('client-success-box').classList.add('hidden');
+            document.getElementById('client-form-container').classList.remove('hidden');
+        };
+
+        // =========================================
+        // 7. ADMIN PANEL LOGIC (CRUD FIREBASE)
+        // =========================================
+        window.openAdminModal = () => {
+            playSFX('click');
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateAdminAuthView();
+        };
+
+        window.closeAdminModal = () => {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function updateAdminAuthView() {
+            const loginView = document.getElementById('admin-login-view');
+            const dashView = document.getElementById('admin-dashboard-view');
+            const logoutBtn = document.getElementById('admin-logout-btn');
+            if (isAdminLoggedIn) {
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                dashView.classList.add('flex');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                dashView.classList.remove('flex');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === 'alaverich2026') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                playSFX('success');
+                updateAdminAuthView();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        });
+
+        window.logoutAdmin = () => {
+            isAdminLoggedIn = false;
+            updateAdminAuthView();
+        };
+
+        window.switchAdminTab = (tabName) => {
+            playSFX('click');
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.adminTab === tabName) {
+                    btn.classList.remove('bg-white');
+                    btn.classList.add('bg-goldBright');
+                } else {
+                    btn.classList.add('bg-white');
+                    btn.classList.remove('bg-goldBright');
+                }
+            });
+        };
+
+        // --- TAB 1: SERVICES CRUD ---
+        function renderAdminServices() {
+            const container = document.getElementById('admin-services-list');
+            container.innerHTML = servicesData.map(s => `
+                <div class="bg-white border-2 border-ink rounded-2xl p-4 flex items-start justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">${escapeHTML(s.icon || '⭐')}</span>
+                            <h4 class="font-game font-bold text-ink">${escapeHTML(s.name)}</h4>
+                        </div>
+                        <div class="text-xs font-extrabold text-bronzeDark mt-1">${escapeHTML(s.price)}</div>
+                        <p class="text-xs text-ink/70 mt-1">${escapeHTML(s.desc)}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-shrink-0">
+                        <button onclick="editAdminService('${s.id}')" class="btn-game-sm bg-skyPop text-white px-2.5 py-1 rounded-lg text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteDocConfirm('services', '${s.id}', 'Hapus layanan ${escapeAttr(s.name)}?')" class="btn-game-sm bg-coralPop text-white px-2.5 py-1 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('admin-service-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('svc-id').value;
+            const payload = {
+                name: document.getElementById('svc-name').value.trim(),
+                price: document.getElementById('svc-price').value.trim(),
+                icon: document.getElementById('svc-icon').value.trim() || '⭐',
+                color: document.getElementById('svc-color').value,
+                desc: document.getElementById('svc-desc').value.trim()
+            };
+            try {
+                if (isFirebaseReady && currentUser) {
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'services', id), payload);
+                    } else {
+                        await addDoc(getColRef('services'), { ...payload, createdAt: Date.now() });
+                    }
+                } else {
+                    if (id) {
+                        const idx = servicesData.findIndex(x => x.id === id);
+                        if (idx > -1) servicesData[idx] = { ...servicesData[idx], ...payload };
+                    } else {
+                        servicesData.push({ id: 'local-s-' + Date.now(), ...payload, createdAt: Date.now() });
+                    }
+                    renderAll();
+                }
+                resetServiceForm();
+                showToast('Tersimpan!', 'Data layanan & harga diperbarui real-time.', 'fa-check', 'bg-mintPop text-white');
+            } catch (err) { console.error(err); }
+        });
+
+        window.editAdminService = (id) => {
+            const s = servicesData.find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('svc-id').value = s.id;
+            document.getElementById('svc-name').value = s.name;
+            document.getElementById('svc-price').value = s.price;
+            document.getElementById('svc-icon').value = s.icon || '⭐';
+            document.getElementById('svc-color').value = s.color || 'tealPop';
+            document.getElementById('svc-desc').value = s.desc;
+            document.getElementById('svc-form-title').textContent = 'Edit Layanan';
+        };
+
+        window.resetServiceForm = () => {
+            document.getElementById('admin-service-form').reset();
+            document.getElementById('svc-id').value = '';
+            document.getElementById('svc-form-title').textContent = 'Tambah Layanan Baru';
+        };
+
+        // --- TAB 2: PORTFOLIOS CRUD ---
+        function renderAdminPortfolios() {
+            const container = document.getElementById('admin-portfolios-list');
+            container.innerHTML = portfoliosData.map(p => `
+                <div class="bg-white border-2 border-ink rounded-2xl overflow-hidden flex flex-col">
+                    <img src="${escapeAttr(p.image || 'https://placehold.co/400x250/CD7F32/FFFFFF?text=Alaverich')}" class="h-28 w-full object-cover border-b-2 border-ink">
+                    <div class="p-3 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold bg-cream border border-ink px-2 py-0.5 rounded-full">${escapeHTML(p.serviceName)}</span>
+                            <h4 class="font-game font-bold text-sm text-ink mt-1">${escapeHTML(p.title)}</h4>
+                            <div class="text-xs text-ink/60">${escapeHTML(p.client)}</div>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <button onclick="editAdminPortfolio('${p.id}')" class="btn-game-sm flex-grow bg-skyPop text-white py-1 rounded-lg text-xs font-bold">Edit</button>
+                            <button onclick="deleteDocConfirm('portfolios', '${p.id}', 'Hapus portofolio ${escapeAttr(p.title)}?')" class="btn-game-sm bg-coralPop text-white px-3 py-1 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.generatePortPlaceholder = () => {
+            const title = document.getElementById('port-title').value.trim() || 'Alaverich Project';
+            const colors = ['20B2AA', 'FF6B6B', '4DA8DA', 'CD7F32', '8B5CF6'];
+            const pick = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('port-image').value = `https://placehold.co/600x400/${pick}/FFFFFF?text=${encodeURIComponent(title)}`;
+        };
+
+        document.getElementById('admin-portfolio-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('port-id').value;
+            const title = document.getElementById('port-title').value.trim();
+            const img = document.getElementById('port-image').value.trim() || `https://placehold.co/600x400/CD7F32/FFFFFF?text=${encodeURIComponent(title)}`;
+            const payload = {
+                title,
+                serviceName: document.getElementById('port-service').value,
+                client: document.getElementById('port-client').value.trim(),
+                link: document.getElementById('port-link').value.trim(),
+                image: img,
+                desc: document.getElementById('port-desc').value.trim()
+            };
+            try {
+                if (isFirebaseReady && currentUser) {
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'portfolios', id), payload);
+                    } else {
+                        await addDoc(getColRef('portfolios'), { ...payload, createdAt: Date.now() });
+                    }
+                } else {
+                    if (id) {
+                        const idx = portfoliosData.findIndex(x => x.id === id);
+                        if (idx > -1) portfoliosData[idx] = { ...portfoliosData[idx], ...payload };
+                    } else {
+                        portfoliosData.unshift({ id: 'local-p-' + Date.now(), ...payload, createdAt: Date.now() });
+                    }
+                    renderAll();
+                }
+                resetPortfolioForm();
+                showToast('Portofolio Disimpan!', 'Galeri portofolio otomatis diperbarui.', 'fa-images', 'bg-tealPop text-white');
+            } catch (err) { console.error(err); }
+        });
+
+        window.editAdminPortfolio = (id) => {
+            const p = portfoliosData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('port-id').value = p.id;
+            document.getElementById('port-title').value = p.title;
+            document.getElementById('port-service').value = p.serviceName;
+            document.getElementById('port-client').value = p.client;
+            document.getElementById('port-link').value = p.link || '';
+            document.getElementById('port-image').value = p.image || '';
+            document.getElementById('port-desc').value = p.desc;
+            document.getElementById('port-form-title').textContent = 'Edit Portofolio';
+        };
+
+        window.resetPortfolioForm = () => {
+            document.getElementById('admin-portfolio-form').reset();
+            document.getElementById('port-id').value = '';
+            document.getElementById('port-form-title').textContent = 'Tambah Portofolio Baru';
+        };
+
+        // --- TAB 3: CLIENT MESSAGES ---
+        function renderAdminMessages() {
+            const container = document.getElementById('admin-messages-list');
+            const badge = document.getElementById('badge-msg-count');
+            const newCount = messagesData.filter(m => m.status === 'Baru').length;
+            if (badge) badge.textContent = newCount;
+
+            if (!messagesData.length) {
+                container.innerHTML = `<div class="bg-white border-2 border-ink rounded-2xl p-6 text-center text-sm font-bold text-ink/60">Belum ada pendaftaran klien masuk.</div>`;
+                return;
+            }
+            container.innerHTML = messagesData.map(m => {
+                const dateStr = m.createdAt ? new Date(m.createdAt).toLocaleString('id-ID') : '-';
+                return `
+                <div class="bg-white border-2 border-ink rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="font-game font-bold text-ink text-base">${escapeHTML(m.name)}</span>
+                            <span class="text-xs font-bold text-bronzeDark ml-2">(${escapeHTML(m.brand)})</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="updateMessageStatus('${m.id}', this.value)" class="border-2 border-ink rounded-lg px-2 py-1 text-xs font-bold bg-cream">
+                                <option value="Baru" ${m.status === 'Baru' ? 'selected' : ''}>🟡 Baru</option>
+                                <option value="Diproses" ${m.status === 'Diproses' ? 'selected' : ''}>🔵 Diproses</option>
+                                <option value="Selesai" ${m.status === 'Selesai' ? 'selected' : ''}>🟢 Selesai</option>
+                            </select>
+                            <button onclick="deleteDocConfirm('client_messages', '${m.id}', 'Hapus pesan dari ${escapeAttr(m.name)}?')" class="btn-game-sm bg-coralPop text-white px-2.5 py-1 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-tealPop mb-1"><i class="fa-solid fa-tag mr-1"></i>${escapeHTML(m.serviceName)}</div>
+                    <div class="text-xs text-ink/70 mb-2">
+                        <i class="fa-brands fa-whatsapp mr-1"></i>${escapeHTML(m.whatsapp)} • <i class="fa-solid fa-envelope mr-1"></i>${escapeHTML(m.email)} • ${dateStr}
+                    </div>
+                    <p class="text-sm bg-ivory border border-ink/20 rounded-xl p-3 font-medium">${escapeHTML(m.message)}</p>
+                </div>`;
+            }).join('');
+        }
+
+        window.updateMessageStatus = async (id, status) => {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'client_messages', id), { status });
+                } else {
+                    const m = messagesData.find(x => x.id === id);
+                    if (m) m.status = status;
+                    renderAdminMessages();
+                }
+                showToast('Status Diperbarui', `Status pesan diubah menjadi ${status}`, 'fa-check', 'bg-skyPop text-white');
+            } catch (err) { console.error(err); }
+        };
+
+        // --- TAB 4: REVIEWS MODERATION ---
+        function renderAdminReviews() {
+            const container = document.getElementById('admin-reviews-list');
+            if (!reviewsData.length) {
+                container.innerHTML = `<div class="bg-white border-2 border-ink rounded-2xl p-6 text-center text-sm font-bold text-ink/60">Belum ada ulasan masuk.</div>`;
+                return;
+            }
+            container.innerHTML = reviewsData.map(r => {
+                const isApproved = r.approved !== false;
+                return `
+                <div class="bg-white border-2 border-ink rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-game font-bold text-ink">${escapeHTML(r.name)}</span>
+                            <span class="text-xs bg-cream border border-ink px-2 py-0.5 rounded-full font-bold">${escapeHTML(r.serviceName)}</span>
+                            <span class="text-xs font-bold text-goldBright">★ ${r.rating || 5}</span>
+                        </div>
+                        <p class="text-sm text-ink/80 mt-1">"${escapeHTML(r.comment)}"</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button onclick="toggleReviewApproval('${r.id}', ${!isApproved})" class="btn-game-sm px-3 py-1.5 rounded-lg text-xs font-bold ${isApproved ? 'bg-mintPop text-white' : 'bg-cream text-ink'}">
+                            ${isApproved ? '<i class="fa-solid fa-eye mr-1"></i>Tampil' : '<i class="fa-solid fa-eye-slash mr-1"></i>Disembunyikan'}
+                        </button>
+                        <button onclick="deleteDocConfirm('reviews', '${r.id}', 'Hapus ulasan dari ${escapeAttr(r.name)}?')" class="btn-game-sm bg-coralPop text-white px-2.5 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        window.toggleReviewApproval = async (id, approved) => {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', id), { approved });
+                } else {
+                    const r = reviewsData.find(x => x.id === id);
+                    if (r) r.approved = approved;
+                    renderReviewsHome();
+                    renderAdminReviews();
+                }
+            } catch (err) { console.error(err); }
+        };
+
+        // --- CUSTOM CONFIRM DELETE MODAL ---
+        let pendingDeleteAction = null;
+        window.deleteDocConfirm = (colName, docId, message) => {
+            document.getElementById('confirm-text').textContent = message;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            pendingDeleteAction = async () => {
+                try {
+                    if (isFirebaseReady && currentUser) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', colName, docId));
+                    } else {
+                        if (colName === 'services') servicesData = servicesData.filter(x => x.id !== docId);
+                        if (colName === 'portfolios') portfoliosData = portfoliosData.filter(x => x.id !== docId);
+                        if (colName === 'client_messages') messagesData = messagesData.filter(x => x.id !== docId);
+                        if (colName === 'reviews') reviewsData = reviewsData.filter(x => x.id !== docId);
+                        renderAll();
+                    }
+                    showToast('Dihapus', 'Data berhasil dihapus.', 'fa-trash', 'bg-coralPop text-white');
+                } catch (err) { console.error(err); }
+                closeConfirmModal();
+            };
+        };
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if (pendingDeleteAction) pendingDeleteAction();
+        });
+
+        window.closeConfirmModal = () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteAction = null;
+        };
+
+        // =========================================
+        // 8. VISUAL EFFECTS: 3D TILT, PARTICLES, CONFETTI
+        // =========================================
+        function attachTiltEffect() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.onmousemove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+                };
+                card.onmouseleave = () => {
+                    card.style.transform = '';
+                };
+            });
+        }
+
+        // Hero Floating Gold/Star Particles
+        function initHeroParticles() {
+            const canvas = document.getElementById('hero-particles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const colors = ['#F5C542', '#CD7F32', '#20B2AA', '#FF6B6B', '#4DA8DA'];
+            for (let i = 0; i < 28; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 5 + 3,
+                    dy: -(Math.random() * 0.5 + 0.2),
+                    dx: (Math.random() - 0.5) * 0.4,
+                    color: colors[i % colors.length],
+                    alpha: Math.random() * 0.5 + 0.25
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Confetti Celebration Burst
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#F5C542', '#CD7F32', '#20B2AA', '#FF6B6B', '#4DA8DA', '#38D39F'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 16,
+                vy: (Math.random() - 0.8) * 16,
+                size: Math.random() * 8 + 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * 360,
+                vrot: (Math.random() - 0.5) * 12
+            }));
+
+            let frame = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of pieces) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.rot += p.vrot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                }
+                frame++;
+                if (frame < 110) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        // =========================================
+        // 9. SECURITY HELPERS & BOOTSTRAP
+        // =========================================
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+        function escapeAttr(str) {
+            return escapeHTML(str).replace(/'/g, "\\'");
+        }
+
+        window.addEventListener('load', () => {
+            updateHUD();
+            initHeroParticles();
+            initFirebase();
+            // Highlight Home nav initially
+            document.querySelectorAll('[data-nav="home"]').forEach(b => b.classList.add('nav-active'));
+        });
+    </script>
+</body>
+</html>
